@@ -1,8 +1,16 @@
-h1. Historic Meteorology
-
 This page describes the meteorological data used to calculate percentiles in the Climate Toolbox hydrology monitor.
 
 h2. Data Source
 
-We force the VIC hydrology model using "GridMET":http://www.climatologylab.org/gridmet.html. 
+We force the VIC hydrology model using "gridMET":http://www.climatologylab.org/gridmet.html. gridMET is updated daily at a 1/24-degree grid resolution for the continental U.S. and the portion of the Columbia River basin in British Columbia. These regions are updated at different times, so we process them separately.
 Reference: Abatzoglou, J. T. (2013), Development of gridded surface meteorological data for ecological applications and modelling. Int. J. Climatol., 33: 121–131.
+
+h2. Data Processing
+
+The following steps are taken to convert gridMET data into VIC inputs:
+1) Precipitation (pr), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), and specific humidity (sph is downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/reacch_climate_MET_catalog.html using OPeNDAP. Attributes are lost in the process, so we add them back each day.
+2) Temperatures are converted from Kelvin to degC.
+3) All variables are saved into a single netCDF file.
+4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
+5) If we don't have a meteorological state file, steps 1-4 are done for the 90 days prior to the current simulation period. To run MetSim, the domain file used for step 4 should contain elevation.
+6) "MetSim":https://github.com/UW-Hydro/MetSim is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. 
