@@ -1,0 +1,8 @@
+h1. Historic Meteorology
+
+This page describes the meteorological data used to calculate percentiles in the Climate Toolbox hydrology monitor.
+
+h2. Data Source
+
+We force the VIC hydrology model using "GridMET":http://www.climatologylab.org/gridmet.html. 
+Reference: Abatzoglou, J. T. (2013), Development of gridded surface meteorological data for ecological applications and modelling. Int. J. Climatol., 33: 121–131.
