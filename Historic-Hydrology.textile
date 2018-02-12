@@ -6,3 +6,6 @@ h3. For Columbia River basin in U.S.
 
 state.19840101_00000.nc is the initial state for the run. It was created by running from cold state 1979-2015, then running 1979-1984 and saving the state.
 state.20160101_00000.nc is the final state from the run.
+
+Soil moisture was initialized for the cold state at approximately wilting point 
+!https://drive.google.com/open?id=1LdZ_bW0-EWhVRravZvpOBH_Pxf02ddbR!
