@@ -8,4 +8,6 @@ state.19840101_00000.nc is the initial state for the run. It was created by runn
 state.20160101_00000.nc is the final state from the run.
 
 Soil moisture was initialized for the cold state at approximately wilting point 
-!https://drive.google.com/open?id=1LdZ_bW0-EWhVRravZvpOBH_Pxf02ddbR!
+"Histogram of difference between wilting point and initial soil moisture over 3 soil layers and 20790 grid cells":https://drive.google.com/open?id=1LdZ_bW0-EWhVRravZvpOBH_Pxf02ddbR
+"Total initial soil moisture map":https://drive.google.com/file/d/1DcIuadAXinIe20ajceYcHdi4eIwnJu7w/view?usp=sharing
+"Difference between wilting point and total initial soil moisture map":https://drive.google.com/file/d/1gAhTyu7y1ylkHwQzKeleppeW7OXKezGw/view?usp=sharing
