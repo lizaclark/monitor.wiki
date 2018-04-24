@@ -12,5 +12,18 @@ The following steps are taken to convert gridMET data into VIC inputs:
 2) Temperatures are converted from Kelvin to degC.
 3) All variables are saved into a single netCDF file.
 4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
-5) If we don't have a meteorological state file, steps 1-4 are done for the 90 days prior to the current simulation period. To run MetSim, the domain file used for step 4 should contain elevation.
-6) "MetSim":https://github.com/UW-Hydro/MetSim is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. 
+5) A meteorological state file is created by following steps 1-4 for the 90 days prior to the current simulation period. To run MetSim, the domain file used for step 4 should contain elevation.
+6) "MetSim":https://github.com/UW-Hydro/MetSim version (commit c9f87d739b60a0fa988e845cd7c920d88d4766a9
+Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs.
+
+h3. Hydrologic simulation
+
+We use the Variable Infiltration Capacity (VIC) model version 5 to simulate a daily time series of soil moisture, snow water equivalent (SWE), and runoff on a 1/16th degree latitude-by-longitude grid.
+
+h4. Historic hydrologic simulations
+
+The model was run from 1979-01-01 to 2015-12-31. This first simulation served the purpose of model spin-up (a.k.a. equilibration of states). The model state at 2016-01-01 00:00:00 was then used as the initial condition for a second simulation from 1979-01-01 to 2017-12-31. The 30-year period from 1981-01-01 to 2010-12-31 from this second simulation was taken as the historic baseline hydroclimatology. All percentiles are calculated relative to the simulated baseline.
+
+h4. Current hydrologic simulations
+
+Hydrologic simulations are updated on a daily basis. Each day's simulation is initialized and run forward from 60 days prior to the current date because gridMET is considered to be preliminary and subject to change within 60 days. After simulation, the flux files are merged into a single file by overwriting any duplicate values from previous simulations (the new simulation should be better based on forcing updates). Currently, only the Pacific Northwest U.S. is updated daily. The infrastructure is in place to run the British Columbia portion of the Columbia River basin as well; however, due to discrepancies between U.S. and Canadian meteorological data sources, we are currently seeking to replace the meteorological data used for British Columbia. Talks are in progress relating to expanding to CONUS.
