@@ -1,15 +1,11 @@
-In order to establish a baseline cumulative distribution function, soil moisture and snow water equivalent are simulated for 1981/01/01 to 2000/12/31 using the "Variable Infiltration Capacity":https://github.com/UW-Hydro/VIC.git hydrologic model. The model is forced using meteorological data described "here":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology.
+We use the Variable Infiltration Capacity ("VIC":http://vic.readthedocs.io) model version 5.0.1 to simulate a daily time series of soil moisture, snow water equivalent (SWE), and runoff on a 1/16th degree latitude-by-longitude grid. Elevation, soil and vegetation parameters for the Pacific Northwest VIC model were provided by the "UW Hydro Columbia River Climate Change study":http://hydro.washington.edu/CRCC. The model is forced using meteorological data described "here":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology.
 
-h1. Initialization
+h3. Historic hydrologic simulations
 
-h3. For Columbia River basin in U.S.
+The model was run from 1979-01-01 to 2015-12-31. This first simulation served the purpose of model spin-up (a.k.a. equilibration of states). The model state at 2016-01-01 00:00:00 was then used as the initial condition for a second simulation from 1979-01-01 to 2017-12-31. The 30-year period from 1981-01-01 to 2010-12-31 from this second simulation was taken as the historic baseline hydroclimatology. All percentiles are calculated relative to the simulated baseline.
 
-state.19840101_00000.nc is the initial state for the run. It was created by running from cold state 1979-2015, then running 1979-1984 and saving the state.
-state.20160101_00000.nc is the final state from the run.
+h3. Current hydrologic simulations
 
-Soil moisture was initialized for the cold state at or below wilting point for most grid cells.
-"Histogram of difference between wilting point and initial soil moisture over 3 soil layers and 20790 grid cells":https://drive.google.com/open?id=1LdZ_bW0-EWhVRravZvpOBH_Pxf02ddbR
-"Total initial soil moisture map":https://drive.google.com/file/d/1DcIuadAXinIe20ajceYcHdi4eIwnJu7w/view?usp=sharing
-"Difference between wilting point and total initial soil moisture map":https://drive.google.com/file/d/1gAhTyu7y1ylkHwQzKeleppeW7OXKezGw/view?usp=sharing
+Hydrologic simulations are updated on a daily basis. Each day's simulation is initialized and run forward from 60 days prior to the current date because "gridMET":http://www.climatologylab.org/gridmet.html is considered to be preliminary and subject to change within 60 days. After simulation, the flux files are merged into a single file by overwriting any duplicate values from previous simulations (the new simulation should be better based on forcing updates). Currently, only the Pacific Northwest U.S. is updated daily. The infrastructure is in place to run the British Columbia portion of the Columbia River basin as well; however, due to discrepancies between U.S. and Canadian meteorological data sources, we are currently seeking to replace the meteorological data used for British Columbia. Talks are in progress relating to expanding to CONUS.
 
-No efforts were made to account for perennial snow accumulation.
+The VIC model has perennial snow accumulation in some grid cells because of glaciers in the region. We remove Oct. 1 SWE when calculating SWE percentiles.
