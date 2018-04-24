@@ -4,4 +4,4 @@ h2. Percentile Calculation
 
 "Historic Meteorology":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
 "Historic Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
-"Percentile Calculation":https://github.com/lizaclark/monitor/wiki/eCDF
+"Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
