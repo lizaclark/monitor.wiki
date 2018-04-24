@@ -18,7 +18,7 @@ Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and
 
 h3. Hydrologic simulation
 
-We use the Variable Infiltration Capacity (VIC:http://vic.readthedocs.io) model version 5.0.1 to simulate a daily time series of soil moisture, snow water equivalent (SWE), and runoff on a 1/16th degree latitude-by-longitude grid. Elevation, soil and vegetation parameters for the Pacific Northwest VIC model were provided by the UW Hydro Columbia River Climate Change study (http://hydro.washington.edu/CRCC).
+We use the Variable Infiltration Capacity ("VIC":http://vic.readthedocs.io) model version 5.0.1 to simulate a daily time series of soil moisture, snow water equivalent (SWE), and runoff on a 1/16th degree latitude-by-longitude grid. Elevation, soil and vegetation parameters for the Pacific Northwest VIC model were provided by the "UW Hydro Columbia River Climate Change study":http://hydro.washington.edu/CRCC.
 
 h4. Historic hydrologic simulations
 
