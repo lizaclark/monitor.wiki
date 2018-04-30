@@ -2,6 +2,6 @@ h1. Welcome to the NW Climate Toolbox hydrology monitor wiki!
 
 h2. Percentile Calculation
 
-"Historic Meteorology":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
+"Historic Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
 "Historic Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
 "Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
