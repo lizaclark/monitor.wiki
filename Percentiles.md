@@ -1,6 +1,6 @@
-Percentiles are calculated relative to the historical series (1981-2010) of simulated daily soil moisture, snow water equivalent, and total moisture data, as well as accumulated daily runoff using the `scipy.stats.percentileofscore()` function.
+Percentiles are calculated relative to the historical series (1981-2010) of simulated daily soil moisture, snow water equivalent, and total moisture data, as well as accumulated daily runoff using the `scipy.stats.percentileofscore()` function. In order to map these percentiles to a non-linear colorbar that corresponds better to the U.S. Drought Monitor colors and provides greater detail for extreme values, we transform the percentiles to a `category` from 1 to 10.
 
-In this study, the Variable Infiltration Capacity ("VIC":) model is run on a 1/16th-degree latitude-by-longitude resolution grid with 3 soil layers, 3 root zones, 5 snow bands, and 12 vegetation classes.
+In this study, the Variable Infiltration Capacity ([VIC](vic.readthedocs.io)) model is run on a 1/16th-degree latitude-by-longitude resolution grid with 3 soil layers, 3 root zones, 5 snow bands, and 12 vegetation classes.
 
 ## Soil Moisture
 
@@ -16,4 +16,4 @@ Total moisture is the sum of total column soil moisture and snow water equivalen
 
 ## Accumulated Runoff
 
-Runoff is summed to 7, 15, 30, 60, and 90 days prior to the current day of year. It is also summed from Oct. 1 to the current day of the same water year and Jan. 1 to the current day of the same calendar year. Percentiles are calculated for each accumulated sum. These periods were selected for consistency with precipitation and temperature in the "Climate Toolbox":https://climatetoolbox.org/tool/Climate-Mapper.
+Runoff is summed to 7, 15, 30, 60, and 90 days prior to the current day of year. It is also summed from Oct. 1 to the current day of the same water year and Jan. 1 to the current day of the same calendar year. Percentiles are calculated for each accumulated sum. These periods were selected for consistency with precipitation and temperature in the [Climate Toolbox](https://climatetoolbox.org/tool/Climate-Mapper).
