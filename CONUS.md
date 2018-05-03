@@ -13,7 +13,11 @@ The gridMet data have been regridded to 1/16th degree and disaggregated to 3-hou
 6. Extract total column soil moisture, runoff (=runoff + baseflow), snow water equivalent (SWE), and total moisture (SWE + soil moisture) for 1981-2010 and save to an intermediate netCDF file. Using this file will save >20 minutes per day in calculating percentiles versus the full VIC flux file.
 7. Repeat steps 1-3 for 2016-present.
 8. Initialize VIC with the state at the end of #5 and simulate 2016-present, saving each year in a separate file (for use in water year and calendar year percentile calculations. It doesn't have to be this way, but that is how the code is written).
-9. 
+9. Create a python_CONUS.cfg file that points to directories containing correct information for CONUS.
+10. Update the suite def file to look for python_CONUS.cfg and working_python_CONUS.cfg.
+11. Reload the suite `ecflow_client --replace=/processes new_suite.def`
+12. Begin the suite `ecflow_client --begin=/processes`
+13. Start the first task for testing the workflow `ecflow_client --run /processes/US/meteorological/get_metdata`
 
 
 
