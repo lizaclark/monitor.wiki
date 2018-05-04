@@ -11,6 +11,6 @@ h2. Workflow details
 
 h2. Primary steps
 
-1. "Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
-2. "Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
+1. "Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Meteorology
+2. "Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Hydrology
 3. "Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
