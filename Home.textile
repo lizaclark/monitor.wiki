@@ -5,3 +5,4 @@ The "NW Climate Toolbox":https://climatetoolbox.org/tool/Climate-Mapper presents
 "Historic Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
 "Historic Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
 "Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
+"Next Steps":https://github.com/lizaclark/monitor/wiki/Next-steps
