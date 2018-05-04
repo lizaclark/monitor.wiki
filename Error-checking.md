@@ -1,0 +1,1 @@
+First, run_vic.ecf can fail without raising an error, so the first error that occurs will be in percentiles. This error is usually due to a mismatch in dates earlier on.
