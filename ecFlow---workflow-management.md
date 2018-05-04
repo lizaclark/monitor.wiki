@@ -1,4 +1,16 @@
-The workflow for the hydrologic portion of the [Climate Toolbox](https://climatetoolbox.org/tool/Climate-Mapper) is controlled by the [ecFlow](https://software.ecmwf.int/wiki/display/ECFLOW) workflow manager. An ecFlow server is run on a master node and submits jobs that are triggered by time, event, or completion of other tasks. Tasks are divided into families, each of which can have its own variables. 
+The workflow for the hydrologic portion of the [Climate Toolbox](https://climatetoolbox.org/tool/Climate-Mapper) is controlled by the [ecFlow](https://software.ecmwf.int/wiki/display/ECFLOW) workflow manager. An ecFlow server is run on a master node and submits jobs that are triggered by time, event, or completion of other tasks. Tasks are divided into families, each of which can have its own variables.
+
+ecFlow has a fantastic [tutorial](https://software.ecmwf.int/wiki/display/ECFLOW/Tutorial), so instructions for using ecFlow will not be duplicated here, just some commands for everyday use.
+
+### Quick and easy ecflow commands
+`ecflow_server &` : start an ecFlow server
+`ecflow_client --help`: get a list of commands available from the command line interface (CLI)
+`ecflow_client --stats`: show status of ecFlow server (check if HALTED or RUNNING)
+`ecflow_client --restart`: switches server status from HALTED to RUNNING
+`ecflow_client --force=aborted /processes/family1/family2/task`: change job status to aborted. Useful if a job is no longer running but failed in a way that did not trigger the `ecflow_client abort=trap` command such that the status is "active". On a queued system, the `ecflow_client --kill` command will run `qdel jobid`, but it doesn't tell the server that the job is no longer active.
+`ecflow_client --get_state | grep task`: show status of tasks on ecFlow server (`grep tasks` gives a simpler display)
+`ecflow_client --begin=/processes`: after loading the suite definition file for `processes`, this command starts it so that the tasks will be executed as defined in the suite definition file
+`ecflow_client --
 
 ### Families for UW Hydro portion of Climate Toolbox:
 
