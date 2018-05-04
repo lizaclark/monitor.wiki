@@ -17,8 +17,8 @@ ecFlow has a fantastic [tutorial](https://software.ecmwf.int/wiki/display/ECFLOW
 * *processes:* This is the over-arching suite name. It is broken into 3 sub-families, one which holds shared tasks and scripts, and the other two of which farm out tasks based on the region of interest.
   * *main:* This directory includes all of the python scripts that are shared between families
     * *[meteorological](https://github.com/lizaclark/monitor/wiki/Meteorology):* python scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs
-    * *models:* python scripts to run VIC
-    * *post_processing:* python scripts to merge data in time (one file per year, updated each day), calculate percentiles, and then merge percentiles in space, then to transfer the percentiles to the NKN data server.
+    * *[models](https://github.com/lizaclark/monitor/wiki/Hydrology):* python scripts to run VIC
+    * *[post_processing](https://github.com/lizaclark/monitor/wiki/Percentiles):* python scripts to merge data in time (one file per year, updated each day), calculate percentiles, and then merge percentiles in space, then to transfer the percentiles to the NKN data server.
   * *US:* The WORKING_CFG_FILE here is defined to point to directories and files specific to the U.S. portion of the PNW domain.
     * *meteorological:* ecflow scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs for US
     * *models:* ecflow scripts to run VIC for US
