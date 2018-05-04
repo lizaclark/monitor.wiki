@@ -1,10 +1,16 @@
 h1. Welcome to the NW Climate Toolbox hydrology monitor wiki!
 
+h2. Overview
+
 The "NW Climate Toolbox":https://climatetoolbox.org/tool/Climate-Mapper presents information about the current hydroclimate in the Pacific Northwest. UW-Hydro is responsible for simulating the current gridded hydrologic variables: runoff, soil moisture, and snow water equivalent. Details for the system that generates these files are provided here.
 
-"Historic Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
-"Historic Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
-"Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
+h2. Workflow details
 
 "ecFlow Management":https://github.com/lizaclark/monitor/wiki/ecFlow---workflow-management
 "Next Steps":https://github.com/lizaclark/monitor/wiki/Next-steps
+
+h2. Primary steps
+
+1. "Meteorology Processing":https://github.com/lizaclark/monitor/wiki/Historic-Meteorology
+2. "Hydrology Simulations":https://github.com/lizaclark/monitor/wiki/Historic-Hydrology
+3. "Percentile Calculation":https://github.com/lizaclark/monitor/wiki/Percentiles
