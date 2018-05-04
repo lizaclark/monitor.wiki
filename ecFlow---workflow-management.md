@@ -1,0 +1,18 @@
+The workflow for the hydrologic portion of the [Climate Toolbox](https://climatetoolbox.org/tool/Climate-Mapper) is controlled by the [ecFlow](https://software.ecmwf.int/wiki/display/ECFLOW) workflow manager. An ecFlow server is run on a master node and submits jobs that are triggered by time, event, or completion of other tasks. Tasks are divided into families, each of which can have its own variables. 
+
+### Families for UW Hydro portion of Climate Toolbox:
+
+* *processes:* This is the over-arching suite name. It is broken into 3 sub-families, one which holds shared tasks and scripts, and the other two of which farm out tasks based on the region of interest.
+  * *main:* This directory includes all of the python scripts that are shared between families
+    * *meteorological:* python scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs
+    * *models:* python scripts to run VIC
+    * *post_processing:* python scripts to merge data in time (one file per year, updated each day), calculate percentiles, and then merge percentiles in space, then to transfer the percentiles to the NKN data server.
+  * *US:* The WORKING_CFG_FILE here is defined to point to directories and files specific to the U.S. portion of the PNW domain.
+    * *meteorological:* ecflow scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs for US
+    * *models:* ecflow scripts to run VIC for US
+    * *post_processing:* ecflow scripts to merge data in time (one file per year, updated each day), calculate percentiles for US, then to transfer the percentiles to the NKN data server.
+  * *BC:* The WORKING_CFG_FILE here is defined to point to directories and files specific to the British Columbia portion of the PNW domain.
+The purpose for dividing the families this way is that the U.S. domain has data available earlier than the B.C. domain, so they can be run essentially in parallel with an offset in start time. Both domains use the same workflow and scripts, with 3 exceptions: 1) the meteorological data for BC is formatted differently at its source and requires a different set of data download scripts, 2) Climate Toolbox does not have meteorological forecast data for BC, and 3) after calculating percentiles for BC, the percentile maps for BC and US are merged before being transferred. This happens in the B.C. family, which finishes after the U.S. family.
+    * *meteorological:* ecflow scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs for British Columbia
+    * *models:* ecflow scripts to run VIC for British Columbia
+    * *post_processing:* ecflow scripts to merge data in time (one file per year, updated each day), calculate percentiles for British Columbia, and then merge percentiles in space (BC + US), then to transfer the percentiles to the NKN data server.
