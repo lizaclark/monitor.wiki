@@ -25,4 +25,4 @@ All steps will need to be redone using an alternative meteorological dataset ins
 2. Once [CONUS](https://github.com/lizaclark/monitor/wiki/CONUS) is added, a new "dummy" grid with empty variables covering the entire CONUS and British Columbia domains will be needed in order to use `cdo mergegrid` for combining percentiles. See files in `/civil/hydro/climate_toolbox/post_processing/grid_templates/`.
    1. Run `make_blank_grids.py` to create a dummy grid file called `vic-metdata_smpercentile_blankmerge.nc`. Edit 2 hard-coded file names. You need a netCDF file that covers the entire domain. This script could easily be modified to fill in the lat-lon values for the combined domain.
    2.  Modify grid info file `cdo_mergegrid`
-   3.  Set the grid information in cdo : `cdo setgrid,cdo_mergegrid vic-metdata_smpercentile_blankmerge.nc vic-metdata_[sm/tm/swe]percentile_blankmerge1.nc`
+   3.  Set the grid information in cdo : `cdo setgrid,cdo_mergegrid vic-metdata_[sm/tm/swe]percentile_blankmerge.nc vic-metdata_[sm/tm/swe]percentile_blankmerge1.nc`
