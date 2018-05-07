@@ -2,18 +2,7 @@ The workflow for the hydrologic portion of the [Climate Toolbox](https://climate
 
 ecFlow has a fantastic [tutorial](https://software.ecmwf.int/wiki/display/ECFLOW/Tutorial), so instructions for using ecFlow will not be duplicated here, just some commands for everyday use.
 
-### Quick and easy ecflow commands
-`ecflow_server &` : start an ecFlow server<br>
-`ecflow_client --help`: get a list of commands available from the command line interface (CLI)<br>
-`ecflow_client --stats`: show status of ecFlow server (check if HALTED or RUNNING)<br>
-`ecflow_client --restart`: switches server status from HALTED to RUNNING<br>
-`ecflow_client --force=aborted /processes/family1/family2/task`: change job status to aborted. Useful if a job is no longer running but failed in a way that did not trigger the `ecflow_client abort=trap` command such that the status is "active". On a queued system, the `ecflow_client --kill` command will run `qdel jobid`, but it doesn't tell the server that the job is no longer active.<br>
-`ecflow_client --get_state | grep task`: show status of tasks on ecFlow server (`grep tasks` gives a simpler display)<br>
-`ecflow_client --begin=/processes`: after loading the suite definition file for `processes`, this command starts it so that the tasks will be executed as defined in the suite definition file<br>
-`ecflow_client --` <br>
-
 ### Families for UW Hydro portion of Climate Toolbox:
-
 * *processes:* This is the over-arching suite name. It is broken into 3 sub-families, one which holds shared tasks and scripts, and the other two of which farm out tasks based on the region of interest.
   * *[main](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main):* This directory includes all of the python scripts that are shared between families
     * *[meteorological](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological):* python scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs. [details](https://github.com/lizaclark/monitor/wiki/Meteorology)
@@ -28,3 +17,13 @@ The purpose for dividing the families this way is that the U.S. domain has data 
     * *[meteorological](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/BC/meteorological):* ecflow scripts to get, regrid, and disaggregate meteorological data to be useable as VIC inputs for British Columbia
     * *[models](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/BC/models):* ecflow scripts to run VIC for British Columbia
     * *[post_processing](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/BC/post_processing):* ecflow scripts to merge data in time (one file per year, updated each day), calculate percentiles for British Columbia, and then merge percentiles in space (BC + US), then to transfer the percentiles to the NKN data server.
+
+### Quick and easy ecflow commands
+`ecflow_server &` : start an ecFlow server<br>
+`ecflow_client --help`: get a list of commands available from the command line interface (CLI)<br>
+`ecflow_client --stats`: show status of ecFlow server (check if HALTED or RUNNING)<br>
+`ecflow_client --restart`: switches server status from HALTED to RUNNING<br>
+`ecflow_client --force=aborted /processes/family1/family2/task`: change job status to aborted. Useful if a job is no longer running but failed in a way that did not trigger the `ecflow_client abort=trap` command such that the status is "active". On a queued system, the `ecflow_client --kill` command will run `qdel jobid`, but it doesn't tell the server that the job is no longer active.<br>
+`ecflow_client --get_state | grep task`: show status of tasks on ecFlow server (`grep tasks` gives a simpler display)<br>
+`ecflow_client --begin=/processes`: after loading the suite definition file for `processes`, this command starts it so that the tasks will be executed as defined in the suite definition file<br>
+`ecflow_client --` <br>
