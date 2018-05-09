@@ -18,12 +18,36 @@ The purpose for dividing the families this way is that the U.S. domain has data 
     * *[models](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/BC/models):* ecflow scripts to run VIC for British Columbia
     * *[post_processing](https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/BC/post_processing):* ecflow scripts to merge data in time (one file per year, updated each day), calculate percentiles for British Columbia, and then merge percentiles in space (BC + US), then to transfer the percentiles to the NKN data server.
 
-### Quick and easy ecflow commands
-`ecflow_server &` : start an ecFlow server<br>
+### Steps for starting a suite in an ecflow server:
+```
+# start the server, run from climate_toolbox/server_logs. All other commands can be run anywhere
+ecflow_server &
+
+# check server status
+ecflow_client --stats
+
+# change server status from "HALTED" to "RUNNING"
+ecflow_client --restart
+
+# load suite definition file
+ecflow_client --load monitor/tools/bin/ecflow/def_files/suite.def
+
+# start suite named "processes"
+ecflow_client --begin=/processes
+
+# get information on current suite status, including variable values, server time
+ecflow_client --get_state
+
+# return status of just the tasks
+ecflow_client --get_state | grep task
+
+# If you need to start the suite manually (if after 1:30 pm or running previous day or testing something)
+# this task will set off a chain of tasks in family US. 
+ecflow_client --run /processes/US/meteorological/get_metdata
+
+# If you add BC, also run the following. This task will set off a chain of tasks in family BC.
+ecflow_client --run /processes/BC/meteorological/get_metdata
+```
+### Other quick and easy ecflow commands
 `ecflow_client --help`: get a list of commands available from the command line interface (CLI)<br>
-`ecflow_client --stats`: show status of ecFlow server (check if HALTED or RUNNING)<br>
-`ecflow_client --restart`: switches server status from HALTED to RUNNING<br>
-`ecflow_client --force=aborted /processes/family1/family2/task`: change job status to aborted. Useful if a job is no longer running but failed in a way that did not trigger the `ecflow_client abort=trap` command such that the status is "active". On a queued system, the `ecflow_client --kill` command will run `qdel jobid`, but it doesn't tell the server that the job is no longer active.<br>
-`ecflow_client --get_state | grep task`: show status of tasks on ecFlow server (`grep tasks` gives a simpler display)<br>
-`ecflow_client --begin=/processes`: after loading the suite definition file for `processes`, this command starts it so that the tasks will be executed as defined in the suite definition file<br>
-`ecflow_client --` <br>
+`ecflow_client --force=aborted /processes/family1/family2/task`: change job status to aborted. Useful if a job is no longer running but failed in a way that did not trigger the `ecflow_client abort=trap` command such that the status is "active". On a queued system, the `ecflow_client --kill` command should run `qdel jobid`, but it doesn't tell the server that the job is no longer active.<br>
