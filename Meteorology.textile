@@ -19,6 +19,6 @@ The following steps are taken to convert gridMET data into VIC inputs:
 6) "MetSim":https://github.com/UW-Hydro/MetSim version 1.1.0 (commit c9f87d739b60a0fa988e845cd7c920d88d4766a9
 Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs.
 
-
+##Some random notes to remember!
 * the processes/main/meteorological/get_metdata_range.py  -- this is used to catch up when you have missed a few days. It needs to use a special environment (`ncdata`) and you want to set the CDO path but Liz made a bash script which sets you up for this. It is located in `/processes/US/meteorological/get_metdata_range.bash`.
 * when you want to alter a variable in ecflow without reloading the suite definition file you can write `ecflow_client --alter add variable WORKING_CFG_FILE <path_of_new_working_cfg_file> /processes/US/meteorological/get_metstate`
