@@ -5,19 +5,21 @@ h2. Data Source
 We force the VIC hydrology model using "gridMET":http://www.climatologylab.org/gridmet.html. gridMET is updated daily at a 1/24-degree grid resolution for the continental U.S. and the portion of the Columbia River basin in British Columbia. These regions are updated at different times, so we process them separately.
 Reference: Abatzoglou, J. T. (2013), Development of gridded surface meteorological data for ecological applications and modelling. Int. J. Climatol., 33: 121–131.
 
+Each day the meteorology data is updated to the previous day. For example, on May 10, the gridMET data will contain data up to May 9.
+
 h2. Data Processing
 
 The following steps are taken to convert gridMET data into VIC inputs:
-"get_metdata.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_metdata.py:
-1) Precipitation (pr), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), and specific humidity (sph is downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/reacch_climate_MET_catalog.html using OPeNDAP. Attributes are lost in the process, so we add them back each day.
+*Step 1*-"get_metdata.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_metdata.py:
+1) Precipitation (pr), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), and specific humidity (sph is downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/reacch_climate_MET_catalog.html using OPeNDAP.
 2) Temperatures are converted from Kelvin to degC.
 3) All variables are saved into a single netCDF file.
 4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
-"get_metstate.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_metstate.py:
-5) A meteorological state file is created by following steps 1-4 for the 90 days prior to the current simulation period. To run MetSim, the domain file used for step 4 should contain elevation.
-"metsim_metgrid.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/metsim_metgrid.py:
+*Step 2*-"get_metstate.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_metstate.py:
+5) A meteorological state file is created by following steps 1-4 for the 90 days prior to the current simulation period.
+*Step 3*-"run_metsim_metgrid.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/run_metsim_metgrid.py:
 6) "MetSim":https://github.com/UW-Hydro/MetSim version 1.1.0 (commit c9f87d739b60a0fa988e845cd7c920d88d4766a9
-Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs.
+Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. To run MetSim, the domain file used for step 4 should contain elevation.
 
 h2. Some random notes to remember!
 * the processes/main/meteorological/get_metdata_range.py  -- this is used to catch up when you have missed a few days. It needs to use a special environment (`ncdata`) and you want to set the CDO path but Liz made a bash script which sets you up for this. It is located in `/processes/US/meteorological/get_metdata_range.bash`.
