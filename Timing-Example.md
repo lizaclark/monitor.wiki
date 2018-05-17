@@ -1,4 +1,4 @@
-**Example: Start system on May 11**
+**Example: Start system on May 11 (forecast runs on May 12 as noted)**
 ## MONITOR
 * Each day the meteorology data is updated to the previous day. The most recent 60 days are conditional and subject to change, so we run MetSim and VIC starting 60 days prior to the current date so that they start from a state that is not based on conditional data.
 <br>**Example: gridMET data is uploaded for March 11-May 10. MetSim and VIC will be run for March 11-May 10.**
