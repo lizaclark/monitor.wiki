@@ -1,5 +1,7 @@
 This page describes the meteorological data used to calculate percentiles in the Climate Toolbox hydrology monitor.
 
+h1. MONITOR - up to present
+
 h2. Data Source
 
 We force the VIC hydrology model using "gridMET":http://www.climatologylab.org/gridmet.html. gridMET is updated daily at a 1/24-degree grid resolution for the continental U.S. and the portion of the Columbia River basin in British Columbia. These regions are updated at different times, so we process them separately.
@@ -9,7 +11,7 @@ h2. Data Processing
 
 The following steps are taken to convert gridMET data into VIC inputs:
 *Step 1*-"get_metdata.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_metdata.py:
-1) Precipitation (pr), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), and specific humidity (sph is downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/reacch_climate_MET_catalog.html using OPeNDAP.
+1) Precipitation (pr), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), and specific humidity (sph) are downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/reacch_climate_MET_catalog.html using OPeNDAP.
 2) Temperatures are converted from Kelvin to degC.
 3) All variables are saved into a single netCDF file.
 4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
@@ -20,5 +22,39 @@ The following steps are taken to convert gridMET data into VIC inputs:
 Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. To run MetSim, the domain file used for step 4 should contain elevation.
 
 h2. Some random notes to remember!
+
 * the processes/main/meteorological/get_metdata_range.py  -- this is used to catch up when you have missed a few days. It needs to use a special environment (`ncdata`) and you want to set the CDO path but Liz made a bash script which sets you up for this. It is located in `/processes/US/meteorological/get_metdata_range.bash`.
 * when you want to alter a variable in ecflow without reloading the suite definition file you can write `ecflow_client --alter add variable WORKING_CFG_FILE <path_of_new_working_cfg_file> /processes/US/meteorological/get_metstate`
+
+h1. MED_FCST - 30 days forecast
+
+h2. Data Source
+
+We force the VIC hydrology model using CFSv2 meteorological forecasts. U. of Idaho downscales and uses BCSD to disaggregate 90-day (CFSv2 only) meteorological forecasts. This data is updated daily at a 1/24-degree grid resolution for the continental U.S.
+
+The following steps are taken to convert gridMET data into VIC inputs:
+*Step 1*-"get_med_metfcst.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_med_metfcst.py:
+1) Precipitation (precipitation_amount), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), specific humidity (sph), and potential evapotranspiration (pet) are downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/catalog/NWCSC_INTEGRATED_SCENARIOS_ALL_CLIMATE/cfsv2_metdata_90day/catalog.html.
+2) Temperatures are converted from Kelvin to degC.
+3) All variables are saved into a single netCDF file.
+4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
+*Step 2*-"run_metsim_metgrid.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/run_metsim_metgrid.py:
+5) "MetSim":https://github.com/UW-Hydro/MetSim version 1.1.0 (commit c9f87d739b60a0fa988e845cd7c920d88d4766a9
+Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. To run MetSim, the domain file used for step 4 should contain elevation. The state file should be taken from the output of MetSim from the MONITOR.
+
+h1. SEAS_FCST - 1-7 months forecast
+
+h2. Data Source
+
+Statistically downscaled NMME seasonal forecasts are made available by the 10th of each month and provide daily data from the first of the following month to 7 months out (6 months of data). The 90-day forecasts are used to fill in the gap between the 10th and the first of the following month. MONITOR -> MEDIUM FORECAST -> SEASONAL FORECAST
+
+Reference Barbero, R., Abatzoglou, J.T. Hegewisch,K.C. (2017) "Evaluation of statistical downscaling of North American Multi-Model Ensemble forecasts over the Western United States". Weather and Forecasting, February 2017..DOI: 10.1175/WAF-D-16-0117.1.
+
+*Step 1*-"get_seasonal_metfcst.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_seasonal_metfcst.py:
+1) Precipitation (pr), minimum air temperature (tasmin), maximum air temperature (tasmax), wind speed (was), surface downwelling shortwave flux into the air (rsds), and potential evapotranspiration (pet) are downloaded from "Northwest Knowledge Network":https://climate.northwestknowledge.net/RangelandForecast/download.php.
+2) Temperatures are converted from degF to degC. Precipitation is converted from in to mm.
+3) All variables are saved into a single netCDF file.
+4) All variables are conservatively remapped from 1/24-degree to 1/16-degree resolution.
+*Step 2*-"run_metsim_metgrid.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/run_metsim_metgrid.py:
+5) "MetSim":https://github.com/UW-Hydro/MetSim version 1.1.0 (commit c9f87d739b60a0fa988e845cd7c920d88d4766a9
+Merge: 5bf158c 9a06a5c) is run to disaggregate variables to hourly time step and to calculate surface downwelling longwave flux, relative humidity, and vapor pressure for use as VIC inputs. To run MetSim, the domain file used for step 4 should contain elevation. The state file should be taken from the output of MetSim from the MED_FCST.
