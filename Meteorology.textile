@@ -32,6 +32,8 @@ h2. Data Source
 
 We force the VIC hydrology model using CFSv2 meteorological forecasts. U. of Idaho downscales and uses BCSD to disaggregate 90-day (CFSv2 only) meteorological forecasts. This data is updated daily at a 1/24-degree grid resolution for the continental U.S.
 
+h2. Data Processing
+
 The following steps are taken to convert gridMET data into VIC inputs:
 *Step 1*-"get_med_metfcst.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_med_metfcst.py:
 1) Precipitation (precipitation_amount), minimum air temperature (tmmn), maximum air temperature (tmmx), wind speed (vs), surface downwelling shortwave flux into the air (srad), specific humidity (sph), and potential evapotranspiration (pet) are downloaded from "Northwest Knowledge Network":http://thredds.northwestknowledge.net:8080/thredds/catalog/NWCSC_INTEGRATED_SCENARIOS_ALL_CLIMATE/cfsv2_metdata_90day/catalog.html.
@@ -49,6 +51,8 @@ h2. Data Source
 Statistically downscaled NMME seasonal forecasts are made available by the 10th of each month and provide daily data from the first of the following month to 7 months out (6 months of data). The 90-day forecasts are used to fill in the gap between the 10th and the first of the following month. MONITOR -> MEDIUM FORECAST -> SEASONAL FORECAST
 
 Reference Barbero, R., Abatzoglou, J.T. Hegewisch,K.C. (2017) "Evaluation of statistical downscaling of North American Multi-Model Ensemble forecasts over the Western United States". Weather and Forecasting, February 2017..DOI: 10.1175/WAF-D-16-0117.1.
+
+h2. Data Processing
 
 *Step 1*-"get_seasonal_metfcst.py":https://github.com/lizaclark/monitor/tree/develop/tools/bin/ecflow/processes/main/meteorological/get_seasonal_metfcst.py:
 1) Precipitation (pr), minimum air temperature (tasmin), maximum air temperature (tasmax), wind speed (was), surface downwelling shortwave flux into the air (rsds), and potential evapotranspiration (pet) are downloaded from "Northwest Knowledge Network":https://climate.northwestknowledge.net/RangelandForecast/download.php.
