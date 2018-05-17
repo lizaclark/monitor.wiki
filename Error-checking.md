@@ -1,1 +1,3 @@
-First, run_vic.ecf can fail without raising an error, so the first error that occurs will be in percentiles. This error is usually due to a mismatch in dates earlier on.
+1. For some reason, run_vic.ecf can fail without raising an error, so the first error that occurs will be in percentiles. This error is usually due to a mismatch in dates earlier on.
+2. Checking could be added for failed data downloads in a way that requeues the task after some period of waiting so that you don't have to deal with this manually.
+3. Dates are set in get_metdata.py based on a user-defined MetDelay. There should be a way to check for the most recent VIC state file that is more than 60 days back to set Start_Date. The End_Date and vic_save_state date wouldn't need to change. Doing this would allow the system to automatically backfill any missing data.
